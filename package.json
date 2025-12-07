@@ -1,0 +1,23 @@
+{
+  "name": "synapse",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "bun run --filter api-worker dev",
+    "dev:ai": "bun run --filter ai-worker dev",
+    "deploy:api": "bun run --filter api-worker deploy",
+    "deploy:ai": "bun run --filter ai-worker deploy",
+    "dev": "concurrently \"bun run dev:api\" \"bun run dev:ai\" --kill-others --names \"api,ai\""
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^9.2.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
